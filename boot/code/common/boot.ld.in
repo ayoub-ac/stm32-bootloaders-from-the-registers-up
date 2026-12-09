@@ -1,0 +1,9 @@
+/* boot.ld.in - the bootloader: pages 0-7 (layout.h). Run through
+ * the C preprocessor by common.mk. */
+#include "layout.h"
+MEMORY
+{
+    FLASH (rx)  : ORIGIN = MAP_BOOT_ADDR, LENGTH = MAP_BOOT_SIZE
+    RAM   (rwx) : ORIGIN = MAP_RAM_ADDR, LENGTH = MAP_RAM_SIZE
+}
+INCLUDE sections.ld

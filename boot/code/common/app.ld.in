@@ -1,0 +1,18 @@
+/* app.ld.in - an application linked for slot A or B (layout.h):
+ * the vector table starts after the image header. Run through the
+ * C preprocessor by common.mk with SLOT_a or SLOT_b defined. */
+#include "layout.h"
+#if defined(SLOT_a)
+#define SLOT MAP_SLOT_A
+#elif defined(SLOT_b)
+#define SLOT MAP_SLOT_B
+#else
+#error "define SLOT_a or SLOT_b"
+#endif
+MEMORY
+{
+    FLASH (rx)  : ORIGIN = SLOT + MAP_HEADER_SIZE,
+                  LENGTH = MAP_SLOT_SIZE - MAP_HEADER_SIZE
+    RAM   (rwx) : ORIGIN = MAP_RAM_ADDR, LENGTH = MAP_RAM_SIZE
+}
+INCLUDE sections.ld
